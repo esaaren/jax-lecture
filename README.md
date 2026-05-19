@@ -4,7 +4,7 @@ A pedagogical, end-to-end implementation of a **Mixture of Experts (MoE)** Causa
 
 ## Features & Architecture
 
-*   **Model (`model.py`)**: A mini Causal Transformer featuring a dynamic Mixture of Experts (MoE) Feed-Forward Network layer.
+*   **Model (`model.py`)**: A mini Causal Transformer featuring a dynamic dense Mixture of Experts (MoE) Feed-Forward Network layer.
 *   **Routing**: The router dynamically decides which expert module processes each token, with results combined via Einstein Summation (`jnp.einsum`).
 *   **Training (`train.py`)**: A distributed, data-parallel training loop utilizing JAX SPMD. Automatically fetches Shakespeare text and trains auto-regressively.
 *   **Generation (`generate.py`)**: Fast inference utilizing fixed-shape padding to circumvent JAX recompilation penalties, paired with stochastic temperature sampling.
@@ -93,7 +93,7 @@ Generate a plot showing Training Loss, Step Execution Time, and Hardware Model F
 ```bash
 python viz.py
 ```
-This produces `training_metrics.png`. It calculates MFU dynamically based on the model's 28M parameters, the batch size, sequence length, and step execution time.
+This produces `training_metrics.png`. It calculates MFU dynamically based on the model's 28M parameters, the batch size, sequence length, and step execution time. The below chart was built using the above run command (Using DP, batch_size=1024 across 4000 training steps)
 
 ![Training Metrics Visualization](training_metrics.png)
 
@@ -119,3 +119,6 @@ Or, if thou wilt not, be but sworn my love,
 And I'll no longer be a Capulet.
 --------------------------------------------------
 ```
+
+Notice that after 4,000 steps our model can correctly complete sentences from the training dataset. 
+
