@@ -1,0 +1,15 @@
+# Checkpoints
+moe_checkpoint/
+
+# Virtual Environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# OS generated files
+.DS_Store
